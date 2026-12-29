@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+# LTspice output
+*.raw
+*.log
+*.op.raw
+*.net
