@@ -13,6 +13,8 @@ lit areas go quiet. This is called a **center-surround** response.
 
 ## Digital version
 
+![The digital version in Tinkercad: six light sensors in a row on a breadboard, each with a resistor, wired to the six analog inputs of an Arduino Uno.](docs/digital-circuit.png)
+
 Each pixel outputs $D_i = v_i - \frac{v_{i-1} + v_{i+1}}{2}$, where $v_i$ is its reading
 (0 to 1023). The two end pixels use their only neighbor.
 
