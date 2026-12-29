@@ -50,9 +50,10 @@ gradually, because the mesh spreads across the whole row.
 
 ## PCB
 
-![Front and back of the 4 × 4 board. Sixteen light sensors sit in a square grid on the front, and the op-amps and resistors are on the back.](docs/pcb.png)
+![3D view of both sides of the 4 × 4 board. The front has sixteen light sensors in a square grid, and the back has sixteen op-amp chips surrounded by resistors.](docs/pcb-3d.png)
 
-*Front (red) and back (blue).*
+*KiCad 3D view of the front (left) and back (right). The light sensors are simplified
+stand-in models.*
 
 The board extends the analog circuit to a 4 × 4 grid, so each pixel connects to its
 neighbors above, below, left, and right.
@@ -71,6 +72,12 @@ With the left half bright, every row should read:
 
 These values come from the ideal circuit, not a measurement. The KiCad project, Gerbers,
 parts list, and soldering map are in [`pcb/`](pcb).
+
+### Copper layout
+
+![Copper layout of the 4 × 4 board, front and back.](docs/pcb.png)
+
+*Front (red) and back (blue).*
 
 ## Run it
 
