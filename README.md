@@ -1,15 +1,17 @@
 # Electronic retina
 
-A six-pixel circuit that responds to light the way the retina's early layers do:
+A circuit that responds to light the way the retina's early layers do:
 each pixel reports how it differs from its surroundings. Edges show up, and evenly
 lit areas go quiet. This is called a **center-surround** response.
 
-**Status:** simulation only. No hardware has been built yet.
+**Status:** two six-pixel versions work in simulation, and a 16-pixel PCB is designed. No
+hardware has been built or tested yet.
 
 | Version | How it works | Tested in | Result |
 |---|---|---|---|
 | Digital | An Arduino Uno reads six phototransistors and subtracts each pixel's neighbors in code | Tinkercad | Passed all four light patterns |
 | Analog | Op-amps and a resistor mesh do the same job with no code | LTspice | Edge and even-light patterns work |
+| PCB | The analog circuit as a 4 × 4 grid | KiCad | Passes electrical checks; not yet built |
 
 ## Digital version
 
@@ -46,11 +48,36 @@ With even light, every output is 2.50 V. The full circuit is in
 [`docs/analog-circuit.png`](docs/analog-circuit.png). Unlike the digital version, the response fades
 gradually, because the mesh spreads across the whole row.
 
+## PCB
+
+![Front and back of the 4 × 4 board. Sixteen light sensors sit in a square grid on the front, and the op-amps and resistors are on the back.](docs/pcb.png)
+
+*Front (red) and back (blue).*
+
+The board extends the analog circuit to a 4 × 4 grid, so each pixel connects to its
+neighbors above, below, left, and right.
+
+- **Size:** 2 layers, 86 × 98 mm, with sensors 18 mm apart
+- **Layout:** sensors on the front, op-amps and resistors on the back so they don't shade
+  the sensors
+- **Per pixel:** one MCP6004 quad op-amp and test points for $V$, $H$, and the output
+- **Supply:** 3.3 V only, so $V_{ref}$ is 1.65 V. There is no reverse-polarity protection.
+
+With the left half bright, every row should read:
+
+| Column | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Output (V) | 2.10 | 2.32 | 0.98 | 1.20 |
+
+These values come from the ideal circuit, not a measurement. The KiCad project, Gerbers,
+parts list, and soldering map are in [`pcb/`](pcb).
+
 ## Run it
 
 - **Digital:** open `arduino/six_pixel_retina/six_pixel_retina.ino` in the Arduino IDE, or
   paste it into Tinkercad Circuits, and open the Serial Monitor at 9600 baud.
 - **Analog:** open `ltspice/analog-retina-6px.asc` with LTspice and press Run.
+- **PCB:** open `pcb/analog-retina-4x4.kicad_pro` in KiCad 7 or later.
 - **Check the numbers:** `pip install -r model/requirements.txt`, then
   `python3 model/mesh.py`.
 
@@ -63,8 +90,8 @@ gradually, because the mesh spreads across the whole row.
 ## Next steps
 
 1. Build the six-pixel row on a breadboard.
-2. Simulate a 4 × 4 grid.
-3. Design a PCB with a square layout.
+2. Check the sensor footprint against a real TEMT6000X01.
+3. Order the PCB, then build and test one pixel before the rest.
 
 ## Background
 
@@ -74,4 +101,6 @@ The resistor mesh follows an idea from M. A. Mahowald and C. Mead, "The Silicon 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the light sensor footprint in `pcb/analog-retina.pretty`, which comes
+from the Digi-Key KiCad library and keeps
+[its own license](pcb/analog-retina.pretty/LICENSE.md).

@@ -1,0 +1,2 @@
+(sym_lib_table (version 7)
+ (lib (name "retina")(type "KiCad")(uri "${KIPRJMOD}/retina.kicad_sym")(options "")(descr "")))

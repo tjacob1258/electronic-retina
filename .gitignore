@@ -5,3 +5,8 @@ __pycache__/
 *.log
 *.op.raw
 *.net
+
+# KiCad local files
+*.kicad_prl
+*-backups/
+fp-info-cache

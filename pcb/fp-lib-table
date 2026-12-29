@@ -1,0 +1,2 @@
+(fp_lib_table (version 7)
+ (lib (name "analog-retina")(type "KiCad")(uri "${KIPRJMOD}/analog-retina.pretty")(options "")(descr "")))
